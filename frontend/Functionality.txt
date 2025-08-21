@@ -1,0 +1,48 @@
+Frontend(react + redux):
+
+Created login, sign-up page
+
+Create, update, delete Blogs:
+> Blog contains title, subtitle, description, define category, upload thumbnail 
+> i use jodit-react to give description
+
+i use shadcn components for ui
+
+Created likes and comments components where user can like and comments on the Blogs
+
+Created Profile, Your Blogs, Comments, Create Blog, Bookmark section:
+> Profile: User details will appear also user can edit their details and also appear dashboard where total likes and comments shows on their blogs will appear
+> Your Blogs: User Created blogs will appear in table format
+> Comments: User comments list will appear here in table format
+> Create Blog: User can create Blogs. Here, user can public there blogs.
+> Bookmark: User Bookmark blogs will appear here 
+
+In Blogs section: User can see the public blogs
+
+Created Search filter func:
+> i use tolowerCase() func to search to word
+
+Created Logout func in navbar components
+
+i use redux for state management (dispatch and selector):
+i use themeSlice for toggling the theme(dark-light)
+
+> Used lucide-react and react-icons for icons
+
+
+Backend(Express + Mongoose):
+
+Using mongodb database for storing data 
+
+For user authentication, using jwtwebtoken for login, sign-up and bycryptjs for hashing password
+
+Created users, blogs and comments models and controllers
+
+CRUD operations for blogs
+
+Using multer lib for uploading files. Also using datauri and cloudinary libs for embedding and managing files 
+
+Created endpoint for public and bookmark blogs
+
+Used postman for checking endpoint
+
