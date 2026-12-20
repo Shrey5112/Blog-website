@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import api from "@/lib/api";
 import { Button } from "./ui/button";
 import { Link, NavLink, useNavigate } from "react-router-dom";
 import { Input } from "./ui/input";
@@ -20,7 +21,6 @@ import {
 import userLogo from "@/assets/user.jpg";
 import { HiMenuAlt3, HiMenuAlt2 } from "react-icons/hi";
 import ResponsiveMenu from "./ResponsiveMenu";
-import axios from "axios";
 import { toast } from "sonner";
 
 const Navbar = () => {
@@ -34,7 +34,7 @@ const Navbar = () => {
   const logoutHandler = async () => {
     // e.preventDefault();
     try {
-      const res = await axios.post(`http://localhost:3000/user/logout`, {
+      const res = await api.post(`/user/logout`, {
         withCredentials: true,
       });
       if (res.data.success) {
