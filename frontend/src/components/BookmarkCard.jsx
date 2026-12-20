@@ -1,4 +1,5 @@
 import React from "react";
+import api from "@/lib/api";
 import { useNavigate } from "react-router-dom";
 import { Button } from "./ui/button";
 import { Label } from "@/components/ui/label";
@@ -13,8 +14,8 @@ const BookmarkCard = ({ blog }) => {
 
     const toggleBookmark = async () => {
     try {
-      const res = await axios.post(
-        `http://localhost:3000/bookmark/blogs/visibility-bookmark`,
+      const res = await api.post(
+        `/bookmark/blogs/visibility-bookmark`,
         { selectBlog },
         { withCredentials: true }
       );
