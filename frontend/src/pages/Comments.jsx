@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import api from "@/lib/api";
 import {
   Table,
   TableBody,
@@ -8,7 +9,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import axios from "axios";
 import { Edit, Eye, Trash2 } from "lucide-react";
 import React, { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
@@ -23,8 +23,8 @@ const Comments = () => {
 
   const getAllComments = async () => {
     try {
-      const res = await axios.get(
-        `http://localhost:3000/comment/blogs/blog-all-comments`,
+      const res = await api.get(
+        `/comment/blogs/blog-all-comments`,
         { withCredentials: true }
       );
       console.log("response", res);
