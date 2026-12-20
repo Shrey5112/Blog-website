@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import api from "@/lib/api";
 import { useDispatch, useSelector } from 'react-redux'
 import BlogCardList from './BlogCardList';
 import { Badge } from './ui/badge';
@@ -6,8 +7,6 @@ import { Button } from './ui/button';
 import { Input } from './ui/input';
 import { useNavigate } from 'react-router-dom';
 import { setBlog } from '@/redux/blogSlice';
-import axios from 'axios';
-
 const tags = [
     {
         category: "Blogging"
@@ -41,7 +40,7 @@ const RecentBlog = () => {
     useEffect(() => {
         const getAllPublsihedBlogs = async () => {
             try {
-                const res = await axios.get(`http://localhost:3000/blog/publish-blog`, { withCredentials: true })
+                const res = await api.get(`/blog/publish-blog`, { withCredentials: true })
                 if (res.data.success) {
                     dispatch(setBlog(res.data.blogs))
                 }
