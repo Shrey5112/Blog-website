@@ -1,6 +1,6 @@
 import BlogCard from "@/components/BlogCard";
+import api from "@/lib/api";
 import { setBlog } from "@/redux/blogSlice";
-import axios from "axios";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import Footer from "@/components/Footer"; // Import Footer
@@ -12,7 +12,7 @@ const Blogs = () => {
   useEffect(() => {
     const getAllPublishedBlogs = async () => {
       try {
-        const res = await axios.get(`http://localhost:3000/blog/publish-blog`, {
+        const res = await api.get(`/blog/publish-blog`, {
           withCredentials: true,
         });
         // console.log("kuchbhi", res);
