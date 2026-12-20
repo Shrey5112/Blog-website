@@ -1,4 +1,5 @@
 import { Avatar, AvatarImage } from "@/components/ui/avatar";
+import api from "@/lib/api";
 import { Card } from "@/components/ui/card";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -19,7 +20,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Link, useNavigate } from "react-router-dom";
 import { Textarea } from "@/components/ui/textarea";
-import axios from "axios";
 import { Loader } from "lucide-react";
 import { toast } from "sonner";
 import { setLoading, setUser } from "@/redux/authSlice";
@@ -74,8 +74,8 @@ const Profile = () => {
 
     try {
       dispatch(setLoading(true));
-      const res = await axios.put(
-        `http://localhost:3000/user/profile/update`,
+      const res = await api.put(
+        `/user/profile/update`,
         formData,
         {
           withCredentials: true,
