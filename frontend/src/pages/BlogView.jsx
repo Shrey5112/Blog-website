@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import api from "@/lib/api";
 import {
   Breadcrumb,
   // BreadcrumbEllipsis,
@@ -14,7 +15,6 @@ import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { MessageSquare, Share2 } from "lucide-react";
-import axios from "axios";
 import {
   FaHeart,
   FaRegHeart,
@@ -52,8 +52,8 @@ const BlogView = () => {
   const likeOrDislikeHandler = async () => {
     try {
       const action = liked ? "dislike-blog" : "like-blog";
-      const res = await axios.put(
-        `http://localhost:3000/blog/${selectedBlog?._id}/${action}`,
+      const res = await api.put(
+        `/blog/${selectedBlog?._id}/${action}`,
         {},
         { withCredentials: true }
       );
@@ -83,8 +83,8 @@ const BlogView = () => {
 
   const toggleBookmark = async () => {
     try {
-      const res = await axios.get(
-        `http://localhost:3000/blog/${selectedBlog?._id}/toggle-bookmark`,
+      const res = await api.get(
+        `/blog/${selectedBlog?._id}/toggle-bookmark`,
         { withCredentials: true }
       );
 
