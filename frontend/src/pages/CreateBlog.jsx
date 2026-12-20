@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import api from "@/lib/api";
 import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -12,7 +13,6 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { setBlog } from "@/redux/blogSlice";
-import axios from "axios";
 import { Loader2 } from "lucide-react";
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -34,8 +34,8 @@ const CreateBlog = () => {
   const createBlogHandler = async () => {
     try {
       setLoading(true);
-      const res = await axios.post(
-        `http://localhost:3000/blog/create-blog`,
+      const res = await api.post(
+        `/blog/create-blog`,
         { title, category },
         {
           withCredentials: true,
