@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import api from "@/lib/api";
 import React, { useEffect } from "react";
 import {
   Table,
@@ -10,7 +11,6 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useDispatch, useSelector } from "react-redux";
-import axios from "axios";
 import { setBlog } from "@/redux/blogSlice";
 import { Edit, Eye, Trash2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -31,7 +31,7 @@ const YourBlog = () => {
 
   const getownblogs = async () => {
     try {
-      const res = await axios.get(`http://localhost:3000/blog/get-own-blogs`, {
+      const res = await api.get(`/blog/get-own-blogs`, {
         withCredentials: true,
       });
       if (res.data.success) {
@@ -55,8 +55,8 @@ const YourBlog = () => {
 
   const deleteBlog = async (id) => {
     try {
-      const res = await axios.delete(
-        `http://localhost:3000/blog/delete-blog/${id}`,
+      const res = await api.delete(
+        `/blog/delete-blog/${id}`,
         { withCredentials: true }
       );
       console.log(">>", res)

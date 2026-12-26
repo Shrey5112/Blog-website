@@ -1,4 +1,5 @@
 import { setBlog } from "@/redux/blogSlice";
+import api from "@/lib/api";
 import { setComment } from "@/redux/commentSlice";
 import { Avatar, AvatarFallback, AvatarImage } from "@radix-ui/react-avatar";
 import React, { useEffect, useState } from "react";
@@ -7,7 +8,6 @@ import { toast } from "sonner";
 import { Textarea } from "./ui/textarea";
 import { Button } from "./ui/button";
 import { Edit, LucideSend, Trash2 } from "lucide-react";
-import axios from "axios";
 import { FaHeart, FaRegHeart } from "react-icons/fa";
 import userLogo from "../assets/user.jpg";
 import { BsThreeDots } from "react-icons/bs";
@@ -36,8 +36,8 @@ const CommentBox = ({ selectedBlog }) => {
 
   const getAllPostcomments = async () => {
     try {
-      const res = await axios.get(
-        `http://localhost:3000/comment/${selectedBlog._id}/blog-comment`,
+      const res = await api.get(
+        `/comment/${selectedBlog._id}/blog-comment`,
         {
           withCredentials: true,
         }
@@ -60,8 +60,8 @@ const CommentBox = ({ selectedBlog }) => {
 
   const commentHandler = async () => {
     try {
-      const res = await axios.post(
-        `http://localhost:3000/comment/${selectedBlog._id}/create`,
+      const res = await api.post(
+        `/comment/${selectedBlog._id}/create`,
         { content },
         { withCredentials: true }
       );
@@ -94,8 +94,8 @@ const CommentBox = ({ selectedBlog }) => {
 
   const editCommentHandler = async (id) => {
     try {
-      const res = await axios.put(
-        `http://localhost:3000/comment/${id}/edit`,
+      const res = await api.put(
+        `/comment/${id}/edit`,
         { content: editedContent },
         { withCredentials: true }
       );
@@ -116,7 +116,7 @@ const CommentBox = ({ selectedBlog }) => {
 
   const likeCommentHandler = async (id) => {
     try {
-      const res = await axios.get(`http://localhost:3000/comment/${id}/liked`, {
+      const res = await api.get(`/comment/${id}/liked`, {
         withCredentials: true,
       });
       if (res.data.success) {
@@ -135,8 +135,8 @@ const CommentBox = ({ selectedBlog }) => {
 
   const deleteComment = async (id) => {
     try {
-      const res = await axios.delete(
-        `http://localhost:3000/comment/${id}/delete`,
+      const res = await api.delete(
+        `/comment/${id}/delete`,
         { withCredentials: true }
       );
       const data = res.data.success;
@@ -166,8 +166,8 @@ const CommentBox = ({ selectedBlog }) => {
         toast.warning("Reply cannot be empty.");
         return;
       }
-      const res = await axios.post(
-        `http://localhost:3000/comment/${id}/reply`,
+      const res = await api.post(
+        `/comment/${id}/reply`,
         {
           content: reply,
           userId: user?._id,
@@ -202,8 +202,8 @@ const CommentBox = ({ selectedBlog }) => {
 
   const deleteReply = async (commentId, replyId) => {
     try {
-      const res = await axios.delete(
-        `http://localhost:3000/comment/${commentId}/reply/${replyId}`,
+      const res = await api.delete(
+        `/comment/${commentId}/reply/${replyId}`,
         { withCredentials: true }
       );
       console.log(res);

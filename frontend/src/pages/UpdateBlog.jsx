@@ -1,4 +1,5 @@
 import { Card } from "@/components/ui/card";
+import api from "@/lib/api";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import React, { useRef, useState } from "react";
@@ -15,7 +16,6 @@ import { Button } from "@/components/ui/button";
 import JoditEditor from "jodit-react";
 import { useNavigate, useParams } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import axios from "axios";
 import { toast } from "sonner";
 import { setBlog } from "@/redux/blogSlice";
 
@@ -76,8 +76,8 @@ const UpdateBlog = () => {
     formData.append("file", blogData.thumbnail);
     try {
       setLoading(true);
-      const res = await axios.put(
-        `http://localhost:3000/blog/${id}`,
+      const res = await api.put(
+        `/blog/${id}`,
         formData,
         {
           headers: {
@@ -102,8 +102,8 @@ const UpdateBlog = () => {
     console.log("action", action);
 
     try {
-      const res = await axios.put(
-        `http://localhost:3000/blog/${id}/toggle-publish`,
+      const res = await api.put(
+        `/blog/${id}/toggle-publish`,
         {
           params: {
             action,
@@ -125,8 +125,8 @@ const UpdateBlog = () => {
 
   const deleteBlog = async () => {
     try {
-      const res = await axios.delete(
-        `http://localhost:3000/blog/delete-blog/${id}`,
+      const res = await api.delete(
+        `/blog/delete-blog/${id}`,
         { withCredentials: true }
       );
       if (res.data.success) {

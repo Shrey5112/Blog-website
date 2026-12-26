@@ -1,5 +1,5 @@
-import axios from 'axios'
 import React, { useEffect, useState } from 'react'
+import api from "@/lib/api";
 import userLogo from "../assets/user.jpg"
 
 const PopularAuthors = () => {
@@ -7,7 +7,7 @@ const PopularAuthors = () => {
     
     const getAllUsers = async () => {
         try {
-            const res = await axios.get(`http://localhost:3000/user/allusers`)
+            const res = await api.get(`/user/allusers`)
             if (res.data.success) {
                 setPopularUser(res.data.users)
             }

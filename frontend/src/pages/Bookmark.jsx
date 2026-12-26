@@ -1,6 +1,6 @@
 import BookmarkCard from "@/components/BookmarkCard";
+import api from "@/lib/api";
 import { setBlog } from "@/redux/blogSlice";
-import axios from "axios";
 import React, { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
@@ -11,8 +11,8 @@ const Bookmark = ({ selectBlog }) => {
   useEffect(() => {
     const getAllBookmark = async () => {
       try {
-        const res = await axios.get(
-          `http://localhost:3000/blog/get/all-bookmark`,
+        const res = await api.get(
+          `/blog/get/all-bookmark`,
           {
             withCredentials: true,
           }

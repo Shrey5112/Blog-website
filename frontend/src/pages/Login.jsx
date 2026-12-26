@@ -1,11 +1,11 @@
 import { Button } from "@/components/ui/button";
+import api from "@/lib/api";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import React, { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import { Link, useNavigate } from "react-router-dom";
-import axios from "axios";
 import { toast } from "sonner";
 import { useDispatch } from "react-redux";
 import { setUser } from "@/redux/authSlice";
@@ -34,8 +34,8 @@ const Login = () => {
     console.log(input);
 
     try {
-      const response = await axios.post(
-        `http://localhost:3000/user/login`,
+      const response = await api.post(
+        `/user/login`,
         input,
         {
           withCredentials: true,
